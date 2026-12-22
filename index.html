@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 19th, my Moyna</title>
+<meta name="claude:search" content="A birthday scrapbook page with five crooked photo frames, nineteen candles to tap out and a letter to open. Soft pink, hand-drawn look.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ea;--paper:#fffdf8;--ink:#5a2a45;--berry:#d93d72;--butter:#ffd968;--mint:#a9dcc8;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#35172a;--paper:#4a2540;--ink:#ffe8f0;--berry:#ff85ad;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#35172a;--paper:#4a2540;--ink:#ffe8f0;--berry:#ff85ad;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(rgba(217,61,114,.18) 2px,transparent 2px) 0 0/26px 26px;color:var(--ink);font:1.25rem/1.45 Gaegu,"Comic Sans MS",cursive;text-align:center;overflow-x:hidden}
+main{max-width:56rem;margin:auto;padding:2rem 1.2rem 4rem}
+h1,h2{font-family:"Gochi Hand",Gaegu,cursive;font-weight:400;line-height:1.05;margin:.3em 0}
+h1{font-size:clamp(3rem,13vw,6.5rem);color:var(--berry)}
+h1 span{display:inline-block;transform:rotate(var(--r))}
+h2{font-size:2.3rem;margin-top:3.5rem}
+.sticker{display:inline-block;background:var(--butter);color:#5a2a45;padding:.3rem 1rem;transform:rotate(-3deg);border-radius:48% 52% 45% 55%/60% 45% 55% 40%}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.2rem 1.6rem;margin-top:2rem}
+figure{margin:0;background:var(--paper);padding:.8rem .8rem .5rem;position:relative;transform:rotate(var(--r));box-shadow:5px 7px 0 rgba(90,42,69,.18)}
+figure::before{content:"";position:absolute;width:6rem;height:1.6rem;top:-.8rem;left:var(--t);background:var(--mint);opacity:.85;transform:rotate(calc(var(--r)*-3))}
+figure img,.empty{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.empty{display:grid;place-content:center;border:3px dashed var(--berry);font-size:4rem}
+figcaption{padding-top:.5rem}
+#cake{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;max-width:26rem;margin:1rem auto;padding:1rem;border-bottom:2.5rem solid var(--berry);border-radius:0 0 1.5rem 1.5rem}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--berry)}
+.candle{background:none;border:0;padding:0;width:2rem;font-size:1.5rem}
+.candle::after{content:"";display:block;width:.5rem;height:2.6rem;margin:auto;background:repeating-linear-gradient(45deg,#d93d72 0 4px,#ffd968 4px 8px)}
+#letterbtn{background:var(--butter);color:#5a2a45;border:3px solid #5a2a45;border-radius:2rem 1.6rem 2.2rem 1.4rem;padding:.7rem 1.6rem;transform:rotate(-2deg)}
+#letter{background:var(--paper);max-width:32rem;margin:1.5rem auto;padding:1.5rem;transform:rotate(1deg);text-align:left;box-shadow:5px 7px 0 rgba(90,42,69,.18)}
+.love{font:2.8rem/1.1 "Gochi Hand",cursive;color:var(--berry);text-align:center}
+.heart{position:fixed;bottom:-2rem;pointer-events:none;animation:up 4s ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1 aria-label="Happy birthday Hafsa"><span style="--r:-4deg">Happy</span> <span style="--r:3deg">birthday,</span><br><span style="--r:-2deg">Hafsa!</span></h1>
+<p>My moyna, my love love, my mommy. You’re turning 19 🎀</p>
+<p>Hafsa Hafsa Hafsaaaaaaaaa</p>
+
+<h2>Little pieces of my favourite person</h2>
+<div class="wall" id="wall"></div>
+
+<h2>Make a wish, moyna</h2>
+<p id="wish">Tap each candle to blow it out.</p>
+<div id="cake"></div>
+
+<h2>One more thing…</h2>
+<button id="letterbtn" aria-expanded="false">Open your letter 💌</button>
+<div id="letter" hidden>
+<p>My Moyna,</p>
+<p>Happy 19th birthday. I made you this little corner, a bit wobbly and very full of love, so you can come back whenever you want to feel how special you are to me.</p>
+<p>I hope this year is gentle with you, gives you lots of reasons to laugh, and brings you closer to everything you’re wishing for. I’m so happy you were born.</p>
+<p class="love">I love you muchi muchi ♡</p>
+</div>
+</main>
+<script>
+// Photos are read from the same folder as this file
+const caps=["that smile","my love love","cutie alert","my favourite view","muchi muchi"];
+caps.forEach((c,i)=>{
+  const f=document.createElement("figure");
+  f.style.setProperty("--r",[-3,2,-1,3,-2][i]+"deg");
+  f.style.setProperty("--t",[20,55,35,10,60][i]+"%");
+  const el=document.createElement("img");el.alt=c;
+  el.onerror=()=>{const d=document.createElement("div");d.className="empty";d.textContent="pic"+(i+1);el.replaceWith(d)};
+  el.src="pic"+(i+1)+".jpeg";
+  const t=document.createElement("figcaption");t.textContent=c;
+  f.append(el,t);wall.append(f);
+});
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement("span");h.className="heart";h.textContent=["💗","🌸","✨","🎀"][i%4];h.style.left=Math.random()*95+"vw";h.style.animationDelay=Math.random()+"s";h.style.fontSize=1+Math.random()*1.5+"rem";document.body.append(h);setTimeout(()=>h.remove(),5500)}}
+let lit=19;
+for(let i=0;i<19;i++){const b=document.createElement("button");b.className="candle";b.textContent="🔥";b.setAttribute("aria-label","Blow out candle "+(i+1));
+b.onclick=()=>{if(!b.textContent.trim())return;b.textContent="\u00a0";wish.textContent=--lit?lit+" to go…":"Yay! May your wish come true 💗";if(!lit)hearts(40)};cake.append(b)}
+letterbtn.onclick=()=>{letter.hidden=!letter.hidden;letterbtn.setAttribute("aria-expanded",!letter.hidden);if(!letter.hidden)hearts(20)};
+const start=new Date(2026,11,25),days=Math.ceil((start-new Date())/864e5);
+count.textContent=days>0?days+(days===1?" sleep":" sleeps")+" until your day!":"It’s your day, birthday girl! 🎂";
+hearts(14);
+</script>
+</body>
+</html>
